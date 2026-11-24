@@ -1,0 +1,5 @@
+- insert:
+    - id: ctcl-main
+      name: "@xyb-community/cutaneous-lymphoma-workbench"
+      config:
+        root: !!js dshHomePath('cutaneous-lymphoma')

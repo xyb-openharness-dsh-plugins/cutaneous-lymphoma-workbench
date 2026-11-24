@@ -1,0 +1,19 @@
+{
+  "packageName": "@xyb-community/cutaneous-lymphoma-workbench",
+  "title": "小皮淋宝 CutisPal · 原发性皮肤淋巴瘤工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/cutaneous-lymphoma-workbench",
+  "description": "面向原发性皮肤淋巴瘤（Primary Cutaneous Lymphomas / CTCL / MF / SS · 小皮淋宝 CutisPal · NCCN #66 / 罕见病 #20）患者与照护者的本机优先工作台：MF/Sézary/CBCL 亚型与 TNMB 分期原话、mSWAT/BSA%/CD4:CD8/Sézary细胞/LDH/嗜酸粒/TSH/皮肤瘙痒自评 4 组 8 项指标与一图秀、光疗/TSEBT/贝沙罗汀/BV/莫格利珠单抗治疗历程与皮肤屏障护理专护",
+  "slug": "cutaneous-lymphoma-workbench",
+  "layoutMode": "business-first",
+  "businessWidth": 0.65,
+  "targetUsers": "原发性皮肤淋巴瘤（蕈样肉芽肿 MF / Sézary 综合征 / 皮肤 B 细胞淋巴瘤）患者本人与授权家属照护者；覆盖早期皮肤定向光疗到晚期系统治疗全程",
+  "scenario": "患者整理 mSWAT 与 BSA% 皮损评分、外周血 CD4/CD8 与 Sézary 细胞计数、LDH 与 TSH、瘙痒脱屑自评、光疗/放疗/系统药物节点，检索临床试验并准备复诊问题",
+  "coreFlow": [
+    "选择本地资料目录并登记皮损 mSWAT/BSA%、流式 CD4/CD8 与 Sézary 计数、病理与 TCR 重排报告",
+    "核对指标与医生确认分期（TNMB 原话），形成多指标归一化一图秀",
+    "录入并回顾 NB-UVB/PUVA 光疗、TSEBT、贝沙罗汀/BV/莫格利珠单抗等治疗事件",
+    "检索原发性皮肤淋巴瘤临床试验（三要素+评分方块，排除健康人群/预防性疫苗）",
+    "准备复诊问题清单并严格隔离私密感受记录"
+  ],
+  "completion": "完整 9 大一级菜单与 26 条叶子路由、CSS 类覆盖率门禁与前端语法门禁通过、视觉截图对齐小粉宝/小槿宝基线、三套浏览器探针通过并装入 DSH Desktop"
+}
