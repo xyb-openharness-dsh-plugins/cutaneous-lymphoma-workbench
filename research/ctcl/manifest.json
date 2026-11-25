@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "disease": "Primary Cutaneous Lymphomas (CTCL / MF / Sézary Syndrome / CBCL)",
+  "snapshotDate": "2026-11-24",
+  "retrievedAt": "2026-11-24T15:11:46.622Z",
+  "source": "clinicaltrials_gov",
+  "activeStatuses": [
+    "RECRUITING",
+    "NOT_YET_RECRUITING",
+    "ACTIVE_NOT_RECRUITING",
+    "ENROLLING_BY_INVITATION"
+  ],
+  "queries": [
+    "Cutaneous T-Cell Lymphoma",
+    "Mycosis Fungoides",
+    "Sezary Syndrome",
+    "Primary Cutaneous Lymphoma"
+  ],
+  "rawUniqueCount": 115,
+  "excludedCount": 20,
+  "recordCount": 95,
+  "dbCount": 95,
+  "sourceStatusRows": 4,
+  "chinaSiteCount": 13,
+  "files": {
+    "trials.jsonl": {
+      "sha256": "b4defb098b634ae2ce9389bdbfc07a77fc7cc8cc1784380c2ffe6dd7cc040dfb",
+      "bytes": 591024
+    },
+    "trials.sqlite": {
+      "sha256": "f062c562cd4d557bc970ec452061c10ad53feac827004cf4485ba2cd812d34fa",
+      "bytes": 606208
+    },
+    "SUMMARY.md": {
+      "sha256": "ea4d54a91a12bb009e7b4b94474bde847308c37aa3c02dcaf8a9a29a5717fe49",
+      "bytes": 5950
+    }
+  }
+}

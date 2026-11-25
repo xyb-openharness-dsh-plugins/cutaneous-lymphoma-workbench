@@ -1,44 +1,55 @@
 # 小皮淋宝 CutisPal · 原发性皮肤淋巴瘤工作台
 
-面向原发性皮肤淋巴瘤（Primary Cutaneous Lymphomas / CTCL / MF / SS · 小皮淋宝 CutisPal · NCCN #66 / 罕见病 #20）患者与照护者的本机优先工作台：MF/Sézary/CBCL 亚型与 TNMB 分期原话、mSWAT/BSA%/CD4:CD8/Sézary细胞/LDH/嗜酸粒/TSH/皮肤瘙痒自评 4 组 8 项指标与一图秀、光疗/TSEBT/贝沙罗汀/BV/莫格利珠单抗治疗历程与皮肤屏障护理专护
+> **定位声明**：面向原发性皮肤淋巴瘤（Primary Cutaneous Lymphomas / CTCL / MF / SS · 小皮淋宝 CutisPal · NCCN #66 / 罕见病 #20 · ICD-10: C84.0 / C84.1）患者与照护者的本机优先病程整理与就诊准备工具。**仅做客观数据整理与复诊准备，绝不作诊断、不推算分期或 TNMB 分级、不推荐处方用药；所有结论与解读归主诊医生。**（当前文档与合成示例均为 `0 患者访谈 · 0 临床审核`。）
 
-这是接入骨架，尚未实现真实业务。初始化后先将 [项目设计提示词](docs/DESIGN-PROMPT.md) 交给当前Agent；它应展示实际路径并以已有用户/场景/流程素材对齐设计者、研究与取舍原则。癌种项目另有 [完整专用提示词](prompts/NEW-CANCER-WORKBENCH.md)。需求见 [BRIEF](docs/BRIEF.md)，规格见 [SPEC](docs/SPEC.md)，任务见 [TASKS](docs/TASKS.md)；先读 [AGENTS](AGENTS.md)。CLI输出交接与首问，实际对话由Agent接续。
+---
 
-## 开发顺序
+## 疾病概要
 
-先共创SPEC和候选数据关系，再交付HTML交互工作台；由用户确认对应版本/模块后，复核SCHEMA/API并实现生产功能。确认记录见docs/PROTOTYPE-REVIEW.md；模型不依赖前端Tab/流程。模板骨架不是业务已确认。
+### 1. 定义
+原发性皮肤淋巴瘤是一组在初诊时原发于皮肤、无皮肤外器官受累证据的结外非霍奇金淋巴瘤，主要包括皮肤 T 细胞淋巴瘤（CTCL，最常见为蕈样肉芽肿 MF 与 Sézary 综合征）及原发性皮肤 B 细胞淋巴瘤（CBCL），已被纳入我国《第二批罕见病目录》（第 20 号）。本工作台仅客观照录皮肤活检病理、免疫组化（CD3/CD4/CD7/CD8/CD30/CCR4）、TCR 基因重排与 TNMB 病历原话，绝不系统推算。
 
-## 当前能力
+### 2. 医学资料规范和指南情况
+对齐 NCCN #66 原发性皮肤淋巴瘤指南、ISCL/EORTC mSWAT 与 TNMB 客观记录口径及 NCI CTCAE v5.0 客观分级对照（瘙痒、皮肤干燥/红斑、甲状腺功能减退、周围感觉神经病变等），所有数值解读与方案决策均归主诊医生。
 
-- 一个 DSH 工作台注册、认证的健康接口、版本展示与标准/大字切换。
-- 已明确选择布局：business-first。business-first 使用 customFrame；模板不创建会话或复制聊天。需要 AI 协助时按官方合同接入原生 conversation 和会话管理。
-- 无业务数据库、无演示患者、无真实密钥；所有业务页按确认 spec 逐项实现。
+### 3. 目前治疗全景概要
+覆盖早期皮肤定向治疗（外用糖皮质激素、氮芥凝胶、NB-UVB/PUVA 光疗、局部/低剂量全身电子束放疗 TSEBT）与晚期系统/靶向治疗（口服贝沙罗汀联合甲功/血脂护航、抗 CCR4 莫格利珠单抗、抗 CD30 维布妥昔单抗 BV、干扰素及 HDAC 抑制剂）；已通过 ClinicalTrials.gov API v2 实采去重 **95 条**原发性皮肤淋巴瘤相关活动登记研究（`research/ctcl/`，快照日期 `2026-11-24`，其中招募中 49 条、含中国/港澳台中心 13 条），粗筛严格排除健康人群与预防性疫苗试验（判「硬性条件不满足」`pct: 0`）。
 
-## 开发与本地验收
+### 4. 发展趋势
+面向 4 组 8 项核心指标（`MSWAT`、`BSA_PCT`、`CD4_CD8_RATIO`、`SEZARY_ABS`、`LDH`、`EOS_ABS`、`TSH`、`CTCL_PRURITUS_SKIN`［离散节点］）与皮肤屏障润肤止痒、光疗/TSEBT 剂量随访、贝沙罗汀 TSH/甘油三酯及莫格利珠 MAR/BV 周围神经安全随访、红皮病体温与皮肤继发感染预警的长期管理，结合私密记录三出口隔离（看板摘要 / 复诊导出 / AI 对话草稿）保护患者隐私。
 
-需要 Node.js 22+、Git、包管理器和可用 DSH Desktop；采用 SQLite 时另核验 node:sqlite 版本条件。宿主 peers 的范围仅是模板基线，请与目标 Desktop 实际依赖核对。
+---
+
+## 界面实渲截图墙（v0.1.0 · 1280×860 @2x）
+
+| 1. 档案 A 看板（早期 MF · NB-UVB 光疗） | 2. 4 组 8 项 194px 定高 3D 翻转指标卡 |
+| :---: | :---: |
+| ![档案 A 看板](docs/shots/v0.1/01-dashboard-overview.png) | ![3D 翻转指标卡](docs/shots/v0.1/02-metrics-cards-flip.png) |
+| 3. 多指标一图秀（曲线 + 泳道 + 离散节点） | 4. 治疗历程与新增治疗事件弹窗 |
+| ![病情一图秀](docs/shots/v0.1/03-timeline-chart.png) | ![新增治疗事件](docs/shots/v0.1/04-treatment-dialog.png) |
+| 5. 皮肤病理、TCR 重排与 TNMB 原话 | 6. 专护：皮肤屏障护理与润肤止痒 |
+| ![皮肤病理与TNMB](docs/shots/v0.1/05-ctcl-pathology-tnmb.png) | ![皮肤屏障护理](docs/shots/v0.1/06-care-skin-barrier.png) |
+| 7. 临床试验三要素与 35 号 `.tc-score` 方块 | 8. 资料库与皮肤活检/流式报告原文 |
+| ![临床试验对账](docs/shots/v0.1/07-trials-match.png) | ![资料报告](docs/shots/v0.1/08-records-docs.png) |
+| 9. 私密记录区（三出口代码级隔离） | 10. `? 疾病概要` 整页浮窗（36 号） |
+| ![私密隔离区](docs/shots/v0.1/09-visits-private.png) | ![疾病概要浮窗](docs/shots/v0.1/10-disease-primer.png) |
+
+---
+
+## 开发顺序与架构
+
+- **数据层（`schema/` & `lib/db.mjs`）**：25 张规范化 SQLite 表，0 判读列；`lib/privacy.mjs` 的 `filterPublicRecords()` 负责看板摘要 / 复诊导出 / AI 对话草稿三出口私密隔离；支持 A/B 演示档案（`is_demo=1`）与「＋ 新建档案」（`is_demo=0`）并存。
+- **前端工作台（`prototypes/v0.1/` → `public/`）**：9 大一级菜单 × 26 条叶子路由、250px 侧边栏、温润鼠尾草绿/森林松青主题（`#2b6e5c` / `#1e5043` / `#f6faf8`）、194px 3D 翻转指标卡、全期独立归一化一图秀、治疗事件 `<dialog id="dialog">` 表单真实 POST 落库。
+- **DSH 宿主插件（`dsh/` & `src/client.js` → `lib/client.js`）**：`customFrame: true`（业务区 65% / 原生 AI 面板 35%），直接挂载宿主 `conversation` 元素（不使用 `h(conversation)`），`agent-draft` 草稿只填不自动发送。
+
+## 本地验证与打包
 
 ```bash
-npm install
+npm test
 npm run check
-npm run pack:check
+npm run audit
+node scripts/probe-ctcl-m2.mjs
 npm pack
 ```
 
-`npm run check` 只保证"能装"（语法 + 装包合同），第一天就该是绿的。`npm run audit` 管"还是不是家族里的一员"：版本三处一致、`lib/layout.js` 面板参数单一来源、检查链完整、文档与密钥卫生，**只看代码与文件，不看文档自述**。新项目刚生成时 audit 必然有 fail，那是待办清单；交付/发布前必须清零，存在 fail 不得发布（`npm run release:check` 一次跑完两者）。
-
-跑的时间点：**每次改完**跑 `check`；**G2 原型确认后、写业务代码前**先跑一次 `audit`（这时缺的多是 `lib/layout.js`、`VERSION` 这类结构，越早补越便宜）；**交付/装机前**必须跑 `release:check`；**发布或投稿前**把 `npm run audit --json` 的 `xx/xx 通过 · N 失败 · M 待人工` 抄进 `docs/RELEASE.md` 的「家族一致性」一行。`✗` 是结构缺口（补齐，或在 `docs/DEV-REQUIREMENTS-<日期>.md` 写明偏离理由并由用户确认），`!` 是需人工判断的项（逐条给「已人工确认 / 确实没有」）。
-
-`npm install` 可能按 npm 策略解析 peer；勿为消警告重复打包宿主 runtime。客户端本身是单文件；引入 TS/组件库后需添加构建步骤并保留单文件导出。
-
-本地安装入口以当前 Desktop/CLI 帮助为准。安装后按 [docs/06-VALIDATION-AND-RELEASE.md](docs/06-VALIDATION-AND-RELEASE.md) 与官方自测完成真实 UI 验收，并填写 [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)。静态检查不代表已加载。
-
-Logo 来源与使用限制见 assets/README.md。许可证、作者、仓库/发布策略由本项目维护者确认后填写；模板默认为 private/UNLICENSED。
-
-感谢小x宝社区、DataElement 社区，以及 sam / hhx / 繁华的 ❤️ 贡献。
-
-初始化来源记录见 `.dsh-wb-starter.json`。更新社区脚手架不会覆盖本项目；需要升级时先用相同确认配置在临时目录生成，再审阅差异。CLI 用法见 [docs/CLI-GIT.md](docs/CLI-GIT.md)。
-
-## HTML先行与数据演进
-
-业务开发前先交付HTML交互工作台原型、实际预览并由用户确认版本/hash和范围。数据设计先区分领域事实、流程状态和页面读模型，走查前端/流程变化、兼容与迁移；原型对象不直接作为表。见[规范](docs/14-HTML-AND-DATA-CONTRACT.md)。
+感谢小x宝社区与 DataElement 社区。
